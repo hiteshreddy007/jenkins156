@@ -14,7 +14,8 @@ def is_prime(n):
             
     return True
 
-num = int(input("Enter a number to check: "))
+num = 15
+#int(input("Enter a number to check: "))
 
 if is_prime(num):
     print(f"{num} is a prime number.")
