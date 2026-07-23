@@ -1,32 +1,22 @@
+import math
+
 def is_prime(n):
     if n <= 1:
         return False
-    if n <= 3:
+    if n == 2:
         return True
-    if n % 2 == 0 or n % 3 == 0:
+    if n % 2 == 0:
         return False
-    i = 5
-    while i * i <= n:
-        if n % i == 0 or n % (i + 2) == 0:
+    
+    for i in range(3, int(math.sqrt(n)) + 1, 2):
+        if n % i == 0:
             return False
-        i += 6
+            
     return True
 
+num = int(input("Enter a number to check: "))
 
-def sum_primes_up_to(limit):
-    return sum(n for n in range(2, limit + 1) if is_prime(n))
-
-
-def sum_given_primes(numbers):
-    return sum(n for n in numbers if is_prime(n))
-
-
-if __name__ == '__main__':
-    limit = int(input('Enter an upper limit to sum primes up to: '))
-    total = sum_primes_up_to(limit)
-    print(f'Sum of prime numbers up to {limit} is {total}')
-
-    #values = input('Enter comma-separated numbers to sum only primes from the list: ')
-    #numbers = [int(x.strip()) for x in values.split(',') if x.strip()]
-    #primes_sum = sum_given_primes(numbers)
-    #print(f'Sum of primes in the list is {primes_sum}')
+if is_prime(num):
+    print(f"{num} is a prime number.")
+else:
+    print(f"{num} is not a prime number.")
